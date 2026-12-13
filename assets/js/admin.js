@@ -429,23 +429,23 @@
     { id: 'withdrawals', label: 'Withdrawals', href: 'withdrawals.html', icon: 'payout' },
     { id: 'verifications', label: 'Verifications', href: 'verifications.html', icon: 'shield' },
     { id: 'tickets', label: 'Support', href: 'tickets.html', icon: 'logs' },
-    { id: 'domains', label: 'Domains', href: 'domains.html', icon: 'globe' },
+    { id: 'domains', label: 'Domains', href: 'domains.html', icon: 'globe', dev: true },
     { id: 'copykeys', label: 'Copy keys', href: 'copy-keys.html', icon: 'key',
       roles: ['super_admin', 'admin', 'manager', 'operator'] },
     { section: 'Growth' },
     { id: 'sessions', label: 'Sessions', href: 'sessions.html', icon: 'live' },
     { section: 'System' },
-    { id: 'logs', label: 'Logs', href: 'logs.html', icon: 'logs' },
+    { id: 'logs', label: 'Logs', href: 'logs.html', icon: 'logs', dev: true },
     /* Behind the same roles as anything else that spends money or sends
        something outward: the bench can put a real text on a real phone. */
-    { id: 'tests', label: 'Test bench', href: 'tests.html', icon: 'flask',
-      roles: ['super_admin', 'manager'] },
+    { id: 'tests', label: 'Test bench', href: 'tests.html', icon: 'flask', dev: true,
+      roles: ['super_admin'] },
     { section: 'Team' },
     /* Only a super admin can make another admin. The nav hides it for
        everyone else, and the page checks again on open, a hidden link
        is tidiness, not a control. */
-    { id: 'admins', label: 'Admins', href: 'admins.html', icon: 'shield',
-      roles: ['super_admin', 'manager'] }
+    { id: 'admins', label: 'Admins', href: 'admins.html', icon: 'shield', dev: true,
+      roles: ['super_admin'] }
   ];
 
   /* Returns false when it has sent the browser to the sign-in page, so
@@ -456,18 +456,23 @@
 
     var page = document.body.getAttribute('data-page');
     var title = document.body.getAttribute('data-title') || '';
+    /* The developer account is the only one that reaches across sites. */
+    var isDev = operator.developer || operator.role === 'super_admin';
+    var brand = operator.site ? siteName(operator.site) : 'All sites';
 
     var rail = '<aside class="rail" id="rail">' +
-      '<a class="rail-brand" href="index.html"><b>kivo<em>.</em></b><span>Admin</span></a>' +
+      '<a class="rail-brand" href="index.html"><b>' + esc(brand) + '<em>.</em></b><span>Console</span></a>' +
       '<nav class="rail-nav">' +
         /* Drop a heading whose links were all filtered out. A lone
            "Team" label with nothing under it looks like a page that
            failed to load. */
         NAV.filter(function (item, i) {
           if (item.roles && item.roles.indexOf(operator.role) === -1) return false;
+          if (item.dev && !isDev) return false;
           if (!item.section) return true;
           for (var j = i + 1; j < NAV.length; j++) {
             if (NAV[j].section) break;
+            if (NAV[j].dev && !isDev) continue;
             if (!NAV[j].roles || NAV[j].roles.indexOf(operator.role) > -1) return true;
           }
           return false;

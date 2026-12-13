@@ -171,7 +171,8 @@
         var me = await call('/admin/me');
         return {
           email: me.operator.email, name: me.operator.name,
-          role: me.operator.role, signedInAt: Date.now(),
+          role: me.operator.role, site: me.operator.site || null,
+          developer: !!me.operator.developer, signedInAt: Date.now(),
           refreshToken: out.session.refreshToken
         };
       } catch (e) {
