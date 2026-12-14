@@ -305,6 +305,8 @@
   var ROLES = {
     super_admin:    { label: 'Super admin',     rank: 5,
       note: 'Everything, including creating and removing other admins.' },
+    admin:          { label: 'Admin',           rank: 4.5,
+      note: 'Full control of their own site: users, deposits, payouts, balances and the audit log. Cannot add admins.' },
     manager:        { label: 'Manager',         rank: 4,
       note: 'Users, finances and sessions. Cannot change who is an admin.' },
     finance:        { label: 'Finance',         rank: 3,
