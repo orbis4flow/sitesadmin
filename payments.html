@@ -93,12 +93,14 @@
             m[1] + '</button>';
         }).join('') +
       '</div>' +
+      /* A console is pinned to its own site, so there is nothing to pick. */
+      ((A.session() || {}).site ? '' :
       '<div class="seg" id="siteSeg">' +
         SITES.map(function (s) {
           return '<button data-site="' + s[0] + '" class="' + (state.site === s[0] ? 'on' : '') + '">' +
             s[1] + '</button>';
         }).join('') +
-      '</div>' +
+      '</div>') +
     '</div>';
 
     var body;
